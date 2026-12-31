@@ -185,7 +185,7 @@ public final class MessagePackDecoder {
             _ = try self.read(Int8.self) // -1
             let bitPattern = try read(UInt64.self)
             nanoseconds = TimeInterval(UInt32(bitPattern >> 34))
-            seconds = TimeInterval(UInt32(bitPattern & 0x03_FFFF_FFFF))
+            seconds = TimeInterval(bitPattern & 0x03_FFFF_FFFF)
         case UInt8.timestamp96:
             _ = try self.read(Int8.self) // 12
             _ = try self.read(Int8.self) // -1

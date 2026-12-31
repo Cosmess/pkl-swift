@@ -169,6 +169,13 @@ class MessagePackDecodingTests: XCTestCase {
         XCTAssertEqual(value, date)
     }
 
+    func testDecodeTimestamp64AfterUInt32Range() throws {
+        // 2107-01-03T09:16:48.5Z, the seconds do not fit in 32 bits
+        let bytes: [UInt8] = [0xD7, 0xFF, 0x77, 0x35, 0x94, 0x01, 0x01, 0xB3, 0x36, 0x80]
+        let value = try decode(Date.self, from: bytes)
+        XCTAssertEqual(value, Date(timeIntervalSince1970: 4_323_489_408.5))
+    }
+
     func testDecodeDistantPast() throws {
         let bytes: [UInt8] = [
             0xC7, 0x0C, 0xFF, 0x00, 0x00, 0x00, 0x00, 0xFF, 0xFF, 0xFF, 0xF1, 0x88, 0x6B, 0x66, 0x00,
